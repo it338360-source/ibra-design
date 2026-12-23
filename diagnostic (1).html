@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Diagnostic IBRA DESIGN</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font:16px system-ui;margin:0;padding:14px;background:#fbfaf6;color:#111}.r{background:#fff;border:1px solid #ecdfb4;border-radius:14px;padding:10px 12px;margin:8px 0}.ok{color:#1a8f3c}.ko{color:#c0392b}small{color:#666;display:block}
+input,button{font:inherit;padding:10px;border-radius:12px;border:1px solid #c9a227;margin:3px 0;width:100%}button{background:#f3d77a;font-weight:700}</style></head><body>
+<h2>🔧 Diagnostic IBRA DESIGN</h2>
+<p>Cette page ne modifie et ne supprime rien. Elle vérifie que le site est bien relié à votre projet Supabase.</p>
+<div id="out"></div>
+<div class="r"><b>Tests avec compte (facultatif)</b><small>Connectez-vous pour tester le stockage et l’accès gérant.</small>
+<input id="m" type="email" placeholder="E-mail"><input id="p" type="password" placeholder="Mot de passe"><button onclick="run(true)">Lancer le diagnostic complet</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+var out=document.getElementById("out");
+function pay(k){try{return atob((k.split(".")[1]||"").replace(/-/g,"+").replace(/_/g,"/"))}catch(e){return /service_role/.test(k)?"service_role":""}}
+function L(ok,t,h){out.insertAdjacentHTML("beforeend",'<div class="r"><b class="'+(ok?"ok":"ko")+'">'+(ok?"✅ ":"❌ ")+t+'</b>'+(h?'<small>'+h+'</small>':"")+'</div>');return ok}
+async function run(login){out.innerHTML="";
+ if(typeof C==="undefined")return L(false,"config.js introuvable","Le fichier doit s’appeler exactement config.js et être dans le même dossier que index.html (même niveau, mêmes majuscules/minuscules). C’est la cause de l’erreur « C is not defined ».");
+ L(true,"config.js chargé");
+ var bad=!C.URL||!C.KEY||/VOTRE/.test(C.URL+C.KEY);
+ if(!L(!bad,"URL et clé renseignées",bad?"config.js contient encore les valeurs d’exemple : mettez votre Project URL et votre clé anon public (Supabase → Project Settings → API).":"")) return;
+ if(!L(/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(C.URL),"Format de l’URL","Attendu : https://xxxx.supabase.co (sans /rest/v1 à la fin)"))return;
+ if(!L(!(/service_role/.test(pay(C.KEY))||/^sb_secret_/.test(C.KEY)),"Clé publique (publishable ou anon), pas une clé secrète","Si ❌ : changez immédiatement de clé, la clé service_role ne doit jamais être dans le site."))return;
+ if(typeof supabase==="undefined")return L(false,"Bibliothèque Supabase non chargée","Vérifiez votre connexion Internet.");
+ var sb=supabase.createClient(C.URL,C.KEY,{auth:{storage:(function(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return localStorage}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})(),detectSessionInUrl:false}}),r;
+ try{r=await sb.auth.getSession();L(!r.error,"Connexion à Supabase (comptes)",r.error&&r.error.message)}catch(e){return L(false,"Supabase injoignable",String(e))}
+ var T=["services","events","gallery"];
+ for(var t of T){r=await sb.from(t).select("*").limit(1);L(!r.error,"Table « "+t+" »",r.error?(/relation|schema cache|does not exist/i.test(r.error.message)?"Table absente : exécutez schema.sql dans Supabase → SQL Editor. ("+r.error.message+")":r.error.message):(t==="services"&&!(r.data||[]).length?"Table vide : relancez la partie « insert into services » de schema.sql":""))}
+ r=await sb.rpc("verify_ticket",{p_code:"TEST"});L(!r.error,"Fonction verify_ticket (vérification des tickets)",r.error&&r.error.message);
+ r=await sb.storage.from("gallery").list("",{limit:1});L(!r.error,"Stockage : dossier « gallery »",r.error&&"Bucket absent ou règles manquantes : exécutez schema.sql. ("+r.error.message+")");
+ if(!login)return;
+ var a=await sb.auth.signInWithPassword({email:document.getElementById("m").value,password:document.getElementById("p").value});
+ if(!L(!a.error,"Connexion au compte",a.error&&a.error.message))return;var uid=a.data.user.id;
+ for(var b of ["orders","proofs"]){r=await sb.storage.from(b).list(uid,{limit:1});L(!r.error,"Stockage privé « "+b+" »",r.error&&"Bucket ou règles manquants : exécutez schema.sql. ("+r.error.message+")")}
+ r=await sb.from("orders").select("ref").limit(1);L(!r.error,"Table « orders » (commandes)",r.error&&r.error.message);
+ r=await sb.from("tickets").select("code").limit(1);L(!r.error,"Table « tickets »",r.error&&r.error.message);
+ r=await sb.from("admins").select("user_id");L(!r.error&&(r.data||[]).length>0,"Accès gérant (gestion-ibra.html)",r.error?r.error.message:((r.data||[]).length?"Ce compte est administrateur.":"Ce compte n’est pas administrateur : exécutez l’étape 4 du guide (insert into admins)."));
+ await sb.auth.signOut()}
+run(false);
+</script></body></html>
