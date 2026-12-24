@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Gestion</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font:16px system-ui;margin:0;padding:12px;background:#fbfaf6;color:#111}.card{background:#fff;border:1px solid #ecdfb4;border-radius:16px;padding:12px;margin:8px 0}
+button,input{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid #c9a227;background:#f3d77a;margin:3px 3px 3px 0}input{background:#fff;width:100%}a{color:#8a6d00}.mut{color:#777}#rd{max-width:340px}.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 0}.tabs button{white-space:nowrap}.tabs .on{background:#0d0d0d;color:#f3d77a}.pane{display:none}.pane.on{display:block}.k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.k b{font-size:22px;display:block}textarea{width:100%;padding:10px;border-radius:12px;border:1px solid #c9a227;font:inherit}
+</style></head><body>
+<h2>IBRA DESIGN – Gestion privée</h2><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="config.js"></script>
+<script>
+var CFG_MISSING=(typeof C==="undefined");
+if(CFG_MISSING)window.C={URL:"",KEY:"",WA:"22372971139",PAYNUM:"+223 72 97 11 39"};
+var CFG_OK=!!(C.URL&&C.KEY&&!/VOTRE/.test(C.URL+C.KEY)&&typeof supabase!=="undefined");
+var CFG_WHY=CFG_MISSING?"Le fichier config.js n’a pas été chargé : il est absent, mal nommé (il doit s’appeler exactement config.js) ou pas dans le même dossier que ce fichier.":(!C.URL||!C.KEY||/VOTRE/.test(C.URL+C.KEY))?"config.js ne contient pas encore votre URL et votre clé Supabase.":"La bibliothèque Supabase ne s’est pas chargée (vérifiez la connexion Internet).";
+if(!CFG_OK)document.body.insertAdjacentHTML("afterbegin",'<div style="background:#fde8e8;color:#8a1c1c;padding:12px 16px;font:600 14px system-ui;border-bottom:2px solid #c0392b">⚠️ Configuration : '+CFG_WHY+' Ouvrez diagnostic.html pour le détail. Les comptes, commandes et tickets ne fonctionneront pas tant que ce n’est pas réglé.</div>');
+var SAFE_ST=(function(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return localStorage}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+var SB_OPT={auth:{storage:SAFE_ST,persistSession:true,detectSessionInUrl:false}};
+function dead(){var h=function(){return p},p=new Proxy(h,{get:function(t,k){if(k==="then")return function(r){r({data:null,error:{message:"Supabase non configuré (voir l’avertissement en haut de page)."}})};return p},apply:function(){return p}});return p}
+</script>
+<script>
+var sb=CFG_OK?supabase.createClient(C.URL,C.KEY,SB_OPT):null,$=function(i){return document.getElementById(i)},app=$("app");
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+async function start(){var gs=await sb.auth.getSession(),s=gs.data&&gs.data.session;
+ if(!s){app.innerHTML='<div class="card"><input id="m" placeholder="E-mail"><input id="p" type="password" placeholder="Mot de passe"><button onclick="login()">Connexion</button></div>';return}
+ var a=await sb.from("admins").select("user_id");if(!a.data||!a.data.length){app.innerHTML='<div class="card">Accès réservé.</div><button onclick="sb.auth.signOut().then(start)">Déconnexion</button>';return}
+ app.innerHTML='<button onclick="sb.auth.signOut().then(start)">Déconnexion</button><div class="tabs" id="tabs"></div>'+
+ '<div class="pane" id="p-stats"><div id="st"></div></div>'+
+ '<div class="pane" id="p-ord"><h3>Commandes</h3><div id="ord"></div></div>'+
+ '<div class="pane" id="p-tix"><h3>Scanner un ticket</h3><div class="card"><button onclick="scan()">📷 Scanner</button><div id="rd"></div><p id="sr"></p></div>'+
+ '<h3>Événements</h3><div class="card"><input id="evT" placeholder="Titre de l’événement"><input id="evP" type="number" placeholder="Prix (FCFA)"><button onclick="addEv()">Créer l’événement</button></div><div id="ev"></div><h3>Tickets</h3><div id="tk"></div></div>'+
+ '<div class="pane" id="p-des"><h3>Graphistes</h3><div id="ds"></div></div>'+
+ '<div class="pane" id="p-promo"><h3>Promotions</h3><div class="card"><input id="prC" placeholder="Code (ex. IBRA10)"><input id="prP" type="number" placeholder="Réduction en % (1 à 90)"><input id="prM" type="number" placeholder="Utilisations max (facultatif)"><input id="prE" type="date"><button onclick="addPromo()">Créer le code</button></div><div id="pl"></div></div>'+
+ '<div class="pane" id="p-notif"><h3>Notifications</h3><div class="card"><input id="nT" placeholder="Titre"><textarea id="nB" rows="3" placeholder="Message pour tous les clients"></textarea><button onclick="addNotif()">Envoyer à tous</button></div><div id="nl"></div></div>';
+ $("tabs").innerHTML=[["stats","📊 Stats"],["ord","📦 Commandes"],["tix","🎟️ Tickets"],["des","🧑‍🎨 Graphistes"],["promo","🏷️ Promos"],["notif","🔔 Notifs"]].map(function(t){return'<button data-t="'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");
+ orders();tickets();tab("stats")}
+async function login(){var r=await sb.auth.signInWithPassword({email:$("m").value,password:$("p").value});if(r.error)return alert(r.error.message);start()}
+async function url(b,p){var r=await sb.storage.from(b).createSignedUrl(p,600);return r.data?r.data.signedUrl:"#"}
+async function orders(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(50),h="";
+ for(var x of r.data||[]){var f="";for(var p of x.files||[])f+='<a target="_blank" href="'+esc(await url("orders",p))+'">'+esc(p.split("/").pop())+'</a><br>';
+  var pr=x.proof_path?'<a target="_blank" href="'+esc(await url("proofs",x.proof_path))+'">📎 Voir la preuve</a>':"";
+  h+='<div class="card"><b>'+esc(x.ref)+'</b> · '+esc(x.service)+' · '+x.price+' FCFA<br>'+esc(x.name)+' · '+esc(x.phone)+'<br><i>'+esc(x.texts)+'</i><br>'+esc(x.idea)+'<br>'+f+'Paiement : '+esc(x.pay_method||"-")+' '+esc(x.pay_name||"")+' '+esc(x.pay_phone||"")+' '+pr+'<br><b>'+esc(x.status)+'</b><br>'+
+  ["Paiement confirmé","En cours de création","Livrée","Paiement refusé"].map(function(s){return'<button onclick="setO(\''+x.id+'\',\''+s+'\')">'+s+'</button>'}).join("")+'</div>'}
+ $("ord").innerHTML=h||'<p class="mut">Aucune commande.</p>'}
+async function setO(id,s){var r=await sb.from("orders").update({status:s}).eq("id",id);if(r.error)alert(r.error.message);orders()}
+async function tickets(){var r=await sb.from("tickets").select("*").order("created_at",{ascending:false}).limit(50);
+ $("tk").innerHTML=(r.data||[]).map(function(t){return'<div class="card"><b>'+esc(t.code)+'</b> · '+esc(t.event_title)+'<br>'+esc(t.buyer_name)+' · '+esc(t.phone)+' · <b>'+esc(t.status)+'</b><br><button onclick="setT(\''+t.id+'\',\'valid\')">Valider</button><button onclick="setT(\''+t.id+'\',\'refused\')">Refuser</button></div>'}).join("")||'<p class="mut">Aucun ticket.</p>'}
+async function setT(id,s){var r=await sb.from("tickets").update({status:s}).eq("id",id);if(r.error)alert(r.error.message);tickets()}
+async function scan(){try{var S=new Html5Qrcode("rd");await S.start({facingMode:"environment"},{fps:10,qrbox:240},async function(t){await S.stop();$("rd").innerHTML="";
+ var r=await sb.rpc("use_ticket",{p_code:t}),d=r.data||{};$("sr").innerHTML=r.error?esc(r.error.message):d.status==="ok"?'✅ ENTRÉE VALIDÉE : '+esc(d.event)+' – '+esc(d.name):d.status==="used"?'⛔ DÉJÀ UTILISÉ':d.status==="pending"?'⚠️ Paiement non validé':'❌ Ticket invalide';tickets()})}catch(e){alert("Caméra indisponible.")}}
+function tab(n){document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id==="p-"+n)});document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===n)});
+ ({stats:stats,tix:events,des:designers,promo:promos,notif:notifs})[n]&&({stats:stats,tix:events,des:designers,promo:promos,notif:notifs})[n]()}
+function fail(r,id){if(r.error){$(id).innerHTML='<div class="card">'+esc(/relation|schema cache|does not exist|column/i.test(r.error.message)?"Cette section demande la mise à jour 1 : exécutez update1.sql dans Supabase.":r.error.message)+'</div>';return true}return false}
+var PAID=["Paiement confirmé","En cours de création","Livrée"];
+function vbars(v,l){var W=320,H=130,m=Math.max.apply(null,v.concat([1])),bw=W/v.length;return'<svg viewBox="0 0 '+W+' '+(H+20)+'" style="width:100%">'+v.map(function(x,i){var h=x/m*H;return'<rect x="'+(i*bw+2)+'" y="'+(H-h)+'" width="'+(bw-4)+'" height="'+h+'" rx="4" fill="#c9a227"/><text x="'+(i*bw+bw/2)+'" y="'+(H+13)+'" font-size="9" text-anchor="middle" fill="#666">'+l[i]+'</text>'+(x?'<text x="'+(i*bw+bw/2)+'" y="'+(H-h-3)+'" font-size="9" text-anchor="middle">'+x+'</text>':'')}).join("")+'</svg>'}
+function hbars(rows){var m=Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));return rows.map(function(r){return'<div style="margin:6px 0"><small>'+esc(r[0])+' – '+esc(r[2])+'</small><div style="background:#f3ecd2;border-radius:8px"><div style="width:'+(r[1]/m*100)+'%;background:#c9a227;height:14px;border-radius:8px"></div></div></div>'}).join("")||'<p class="mut">Pas de données.</p>'}
+async function stats(){var o=$("st");o.innerHTML="Chargement…";
+ var a=await sb.from("orders").select("created_at,service,price,status").limit(1000),b=await sb.from("tickets").select("status,price").limit(1000),d=await sb.from("designers").select("id,approved");
+ var O=a.data||[],T=b.data||[],D=d.data||[],pd=O.filter(function(x){return PAID.indexOf(x.status)>-1}),ca=pd.reduce(function(s,x){return s+(x.price||0)},0),
+ tv=T.filter(function(t){return t.status==="valid"||t.status==="used"}),ct=tv.reduce(function(s,t){return s+(t.price||0)},0),
+ days=[],cnt=[],lab=[];for(var i=13;i>=0;i--){var dt=new Date(Date.now()-i*864e5),k=dt.toISOString().slice(0,10);days.push(k);lab.push(k.slice(8));cnt.push(O.filter(function(x){return(x.created_at||"").slice(0,10)===k}).length)}
+ var bs={},bt={};pd.forEach(function(x){bs[x.service]=(bs[x.service]||0)+(x.price||0)});O.forEach(function(x){bt[x.status]=(bt[x.status]||0)+1});
+ o.innerHTML='<div class="k"><div class="card">Commandes<b>'+O.length+'</b></div><div class="card">Chiffre d’affaires<b>'+ca.toLocaleString("fr-FR")+' F</b></div><div class="card">À vérifier<b>'+(bt["Paiement en cours de vérification"]||0)+'</b></div><div class="card">Tickets vendus<b>'+tv.length+'</b></div><div class="card">Ventes tickets<b>'+ct.toLocaleString("fr-FR")+' F</b></div><div class="card">Graphistes<b>'+D.filter(function(x){return x.approved}).length+'/'+D.length+'</b></div></div>'+
+ '<div class="card"><b>Commandes par jour (14 j)</b>'+vbars(cnt,lab)+'</div><div class="card"><b>Revenus par service (FCFA)</b>'+hbars(Object.keys(bs).map(function(k){return[k,bs[k],bs[k].toLocaleString("fr-FR")]}))+'</div><div class="card"><b>Commandes par statut</b>'+hbars(Object.keys(bt).map(function(k){return[k,bt[k],bt[k]]}))+'</div>'}
+async function events(){var r=await sb.from("events").select("*").order("title");if(fail(r,"ev"))return;$("ev").innerHTML=(r.data||[]).map(function(e){return'<div class="card"><b>'+esc(e.title)+'</b> · '+e.price+' FCFA · '+(e.active?"actif":"désactivé")+'<br><button onclick="togEv(\''+e.id+'\','+!e.active+')">'+(e.active?"Désactiver":"Activer")+'</button></div>'}).join("")}
+async function addEv(){var t=$("evT").value.trim(),p=parseInt($("evP").value,10);if(!t||!(p>=0))return alert("Titre et prix requis.");var r=await sb.from("events").insert({title:t,price:p});if(r.error)return alert(r.error.message);$("evT").value=$("evP").value="";events()}
+async function togEv(id,v){var r=await sb.from("events").update({active:v}).eq("id",id);if(r.error)alert(r.error.message);events()}
+async function designers(){var r=await sb.from("designers").select("*,portfolio(id)").order("created_at",{ascending:false});if(fail(r,"ds"))return;
+ $("ds").innerHTML=(r.data||[]).map(function(d){return'<div class="card"><b>'+esc(d.name)+'</b> · '+esc(d.specialty)+' · '+((d.portfolio||[]).length)+' créations<br>'+esc(d.bio)+'<br><b>'+(d.approved?"Approuvé":"En attente")+'</b><br><button onclick="appr(\''+d.id+'\','+!d.approved+')">'+(d.approved?"Suspendre":"Approuver")+'</button></div>'}).join("")||'<p class="mut">Aucune candidature.</p>'}
+async function appr(id,v){var r=await sb.from("designers").update({approved:v}).eq("id",id);if(r.error)alert(r.error.message);designers()}
+async function promos(){var r=await sb.from("promos").select("*").order("created_at",{ascending:false});if(fail(r,"pl"))return;
+ $("pl").innerHTML=(r.data||[]).map(function(p){return'<div class="card"><b>'+esc(p.code)+'</b> −'+p.percent+' % · utilisé '+p.used+(p.max_uses?'/'+p.max_uses:'')+(p.expires_at?' · jusqu’au '+esc(p.expires_at.slice(0,10)):'')+' · '+(p.active?"actif":"désactivé")+'<br><button onclick="togPr(\''+esc(p.code)+'\','+!p.active+')">'+(p.active?"Désactiver":"Activer")+'</button></div>'}).join("")||'<p class="mut">Aucun code.</p>'}
+async function addPromo(){var c=$("prC").value.trim().toUpperCase(),p=parseInt($("prP").value,10),m=parseInt($("prM").value,10),e=$("prE").value;if(!/^[A-Z0-9]{3,20}$/.test(c)||!(p>=1&&p<=90))return alert("Code (3 à 20 lettres/chiffres) et réduction de 1 à 90 % requis.");
+ var r=await sb.from("promos").insert({code:c,percent:p,max_uses:m>0?m:null,expires_at:e?e+"T23:59:59Z":null});if(r.error)return alert(r.error.message);$("prC").value=$("prP").value=$("prM").value=$("prE").value="";promos()}
+async function togPr(c,v){var r=await sb.from("promos").update({active:v}).eq("code",c);if(r.error)alert(r.error.message);promos()}
+async function notifs(){var r=await sb.from("notifications").select("*").is("user_id",null).order("created_at",{ascending:false}).limit(20);if(fail(r,"nl"))return;
+ $("nl").innerHTML=(r.data||[]).map(function(n){return'<div class="card"><b>'+esc(n.title)+'</b><br>'+esc(n.body)+'<br><button onclick="delN(\''+n.id+'\')">Supprimer</button></div>'}).join("")||'<p class="mut">Aucune annonce envoyée.</p>'}
+async function addNotif(){var t=$("nT").value.trim(),b=$("nB").value.trim();if(!t||!b)return alert("Titre et message requis.");var r=await sb.from("notifications").insert({title:t,body:b});if(r.error)return alert(r.error.message);$("nT").value=$("nB").value="";notifs()}
+async function delN(id){var r=await sb.from("notifications").delete().eq("id",id);if(r.error)alert(r.error.message);notifs()}
+
+if(CFG_OK)start();else app.innerHTML='<div class="card">Configuration manquante : '+CFG_WHY+'</div>';
+</script></body></html>

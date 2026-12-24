@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>IBRA DESIGN – Votre idée, notre création.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="IBRA DESIGN : affiches musicales, publicités, mariages, logos et billetterie numérique.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--bg:#fbfaf6;--card:#fff;--tx:#111;--mut:#6b6558;--gold:#c9a227;--gold2:#f3d77a;--line:#ecdfb4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 90% 0,rgba(243,215,122,.4),transparent 40%),var(--bg);color:var(--tx);font:16px/1.45 -apple-system,"SF Pro Text",system-ui,Arial,sans-serif;padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom))}
+main{max-width:980px;margin:0 auto;padding:12px 16px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:84px;max-width:55vw;object-fit:contain}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;display:grid;place-items:center;text-decoration:none;color:var(--tx)}
+h1{font-size:clamp(34px,8vw,56px);margin:.2em 0}h1 b{color:var(--gold)}
+.hero{border-radius:28px;padding:26px;background:linear-gradient(135deg,#fff,rgba(243,215,122,.5));border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:14px 22px;font:700 16px inherit;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;text-decoration:none;margin:4px 4px 4px 0}
+.btn.k{background:#0d0d0d;color:#fff}.btn.g{background:#25d366;color:#fff}.btn[disabled]{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 18px rgba(201,162,39,.12);margin-bottom:10px}
+.c{cursor:pointer}.i{font-size:34px}
+.pr{display:inline-block;background:linear-gradient(var(--gold2),var(--gold));border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#111;font:inherit}
+.view{display:none}.view.on{display:block}
+nav.tab{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:5}
+nav.tab button{flex:1;border:0;background:none;border-radius:16px;padding:6px 2px;font:600 12px inherit;color:#111;cursor:pointer}
+nav.tab button span{display:block;font-size:22px}nav.tab button.on{background:linear-gradient(var(--gold2),var(--gold))}
+#drawer{position:fixed;inset:0;background:#0008;display:none;z-index:9}#drawer.on{display:block}
+#drawer div{background:#fff;width:min(300px,85%);height:100%;padding:20px 16px;overflow:auto}
+#drawer a{display:block;padding:12px;border-radius:12px;cursor:pointer;font-weight:600}
+.wa{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:28px;text-decoration:none;z-index:6;box-shadow:0 4px 14px #0004}
+.trust{display:flex;flex-wrap:wrap;gap:8px;background:#0d0d0d;color:var(--gold2);border-radius:24px;padding:10px 16px;justify-content:space-around;margin:14px 0;font-weight:600;font-size:14px}
+.chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;background:var(--line)}.m.u{align-self:flex-end;background:var(--gold2)}
+.tk{border:2px dashed var(--gold);border-radius:18px;padding:14px;text-align:center;margin:10px 0}
+.tk svg{width:150px;height:150px}
+.ok{color:#1a8f3c;font-weight:700}.ko{color:#c0392b;font-weight:700}.mut{color:var(--mut)}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+#rd{width:100%;max-width:360px;margin-top:8px}
+#bell{position:relative;font-size:20px}#bd{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;border-radius:99px;font:700 11px system-ui;padding:1px 6px;font-style:normal}#bd:empty{display:none}.hdr{display:flex;gap:8px}
+</style></head><body>
+<main>
+<div class="top"><button class="ib" onclick="drawer.classList.add('on')" aria-label="Menu">☰</button>
+<img src="logo.png" alt="IBRA DESIGN – Votre idée, notre création." onclick="go('accueil')"><span class="hdr"><button class="ib" id="bell" onclick="go('notifs')" aria-label="Notifications">🔔<i id="bd"></i></button><a class="ib" id="waTop" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></span></div>
+
+<section id="accueil" class="view on">
+<div class="hero"><h1>IBRA <b>DESIGN</b></h1><p style="font-size:20px">Donnez vie à vos idées avec <b style="color:var(--gold)">style et élégance.</b></p><button class="btn" onclick="go('commander')">Commander maintenant ➜</button></div>
+<div class="trust"><span>🛡️ Sécurisé</span><span>⚡ Rapide</span><span>💎 Qualité Premium</span><span>🤝 Confiance</span></div>
+<h2>Nos services</h2><div class="grid" id="homeSvc"></div>
+<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><span style="font-size:40px">🤖</span><div style="flex:1"><b>Bonjour ! Je suis IBRA Assistant 👋</b><br>Comment puis-je vous aider ?</div><button class="btn" onclick="go('assistant')">Poser une question ➜</button></div>
+</section>
+
+<section id="services" class="view"><h2>Services et tarifs</h2><div class="grid" id="allSvc"></div></section>
+<section id="galerie" class="view"><h2>Galerie de créations</h2><div class="grid gal" id="gal"></div></section>
+
+<section id="commander" class="view"><h2>Commander</h2><div class="card">
+<label>Service</label><select id="oSvc"></select><p class="mut" id="oPrix"></p>
+<label>Nom complet</label><input id="oNom" autocomplete="name">
+<label>Téléphone / WhatsApp</label><input id="oTel" inputmode="tel" autocomplete="tel">
+<label>Textes à placer (noms, date, lieu…)</label><textarea id="oTxt" rows="3"></textarea>
+<label>Votre idée</label><textarea id="oIdee" rows="3"></textarea>
+<label>Photos, logos et musiques (20 Mo max par fichier)</label><input type="file" id="oFiles" multiple accept="image/*,audio/*,.mp3,.wav,.m4a,.pdf">
+<label>Code promo (facultatif)</label><input id="oPromo" placeholder="EX : IBRA10" style="text-transform:uppercase" onchange="checkPromo()"><p id="oPromoMsg" class="mut"></p>
+<button class="btn" id="oBtn" onclick="order()">Confirmer ma commande</button></div></section>
+
+<section id="paiement" class="view"><h2>Paiement et preuve</h2><div class="card">
+<p>1. Envoyez le montant par <b>Orange Money</b> ou <b>Wave</b> au <b id="payNum"></b>.<br>2. Joignez ici la capture du reçu.</p>
+<label>Commande à payer</label><select id="pCmd"></select>
+<label>Moyen de paiement</label><select id="pMoy"><option>Orange Money</option><option>Wave</option></select>
+<label>Votre nom</label><input id="pNom"><label>Votre numéro</label><input id="pTel" inputmode="tel">
+<label>Capture du reçu (image, 5 Mo max)</label><input type="file" id="pImg" accept="image/*"><img id="pPrev" alt="" style="display:none;max-height:160px;margin-top:8px;border-radius:12px">
+<p><button class="btn" id="pBtn" onclick="pay()">Enregistrer ma preuve</button><a class="btn g" id="waPay" target="_blank" rel="noopener">Prévenir sur WhatsApp</a><button class="btn k" onclick="shareProof()">Partager la capture 📎</button></p>
+<p class="mut">La capture est enregistrée de façon sécurisée sur le site. Le bouton de partage envoie aussi l’image dans WhatsApp (Android : choisissez WhatsApp puis IBRA DESIGN).</p></div></section>
+
+<section id="commandes" class="view"><h2>Mon espace client</h2><div id="list"></div></section>
+
+<section id="billetterie" class="view"><h2>Billetterie</h2><div id="evs"></div>
+<div class="card"><label>Nom sur le ticket</label><input id="tNom"><label>Téléphone</label><input id="tTel" inputmode="tel"></div>
+<h3>Mes tickets</h3><div id="myT"></div></section>
+
+<section id="verifier" class="view"><h2>Vérifier un ticket</h2><div class="card">
+<button class="btn k" onclick="scan()">📷 Scanner un QR code</button><div id="rd"></div>
+<label>Ou saisissez le code</label><input id="vCode" placeholder="IBRA-XXXXXXXXXX" style="text-transform:uppercase">
+<button class="btn" onclick="verif($('vCode').value)">Vérifier</button><p id="vOut"></p></div></section>
+
+<section id="assistant" class="view"><h2>Assistant</h2><div class="card"><div class="chat" id="chat"><div class="m">Bonjour ! Je suis IBRA Assistant 👋 Posez-moi une question sur les services, tarifs, paiement ou billetterie.</div></div>
+<div style="display:flex;gap:8px"><input id="q" placeholder="Votre question…" onkeydown="if(event.key==='Enter')ask()"><button class="btn" onclick="ask()">➜</button></div></div></section>
+
+<section id="contact" class="view"><h2>Contact</h2><div class="card"><p>Une question ? Écrivez-nous.</p><a class="btn g" id="waC" target="_blank" rel="noopener">💬 Contactez-nous sur WhatsApp</a></div></section>
+
+<section id="graphistes" class="view"><h2>Nos graphistes</h2><div id="dList"></div><div id="dMe"></div></section>
+<section id="notifs" class="view"><h2>Notifications</h2><div id="nList"></div></section>
+
+<section id="compte" class="view"><h2>Mon compte</h2><div class="card" id="auth"></div></section>
+</main>
+<div id="drawer" onclick="if(event.target===this)this.classList.remove('on')"><div></div></div>
+<a class="wa" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<nav class="tab" id="tab"></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="config.js"></script>
+<script>
+var CFG_MISSING=(typeof C==="undefined");
+if(CFG_MISSING)window.C={URL:"",KEY:"",WA:"22372971139",PAYNUM:"+223 72 97 11 39"};
+var CFG_OK=!!(C.URL&&C.KEY&&!/VOTRE/.test(C.URL+C.KEY)&&typeof supabase!=="undefined");
+var CFG_WHY=CFG_MISSING?"Le fichier config.js n’a pas été chargé : il est absent, mal nommé (il doit s’appeler exactement config.js) ou pas dans le même dossier que ce fichier.":(!C.URL||!C.KEY||/VOTRE/.test(C.URL+C.KEY))?"config.js ne contient pas encore votre URL et votre clé Supabase.":"La bibliothèque Supabase ne s’est pas chargée (vérifiez la connexion Internet).";
+if(!CFG_OK)document.body.insertAdjacentHTML("afterbegin",'<div style="background:#fde8e8;color:#8a1c1c;padding:12px 16px;font:600 14px system-ui;border-bottom:2px solid #c0392b">⚠️ Configuration : '+CFG_WHY+' Ouvrez diagnostic.html pour le détail. Les comptes, commandes et tickets ne fonctionneront pas tant que ce n’est pas réglé.</div>');
+var SAFE_ST=(function(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return localStorage}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+var SB_OPT={auth:{storage:SAFE_ST,persistSession:true,detectSessionInUrl:false}};
+function dead(){var h=function(){return p},p=new Proxy(h,{get:function(t,k){if(k==="then")return function(r){r({data:null,error:{message:"Supabase non configuré (voir l’avertissement en haut de page)."}})};return p},apply:function(){return p}});return p}
+</script>
+<script>
+var $=function(i){return document.getElementById(i)},fmt=function(n){return Number(n).toLocaleString("fr-FR")+" FCFA"};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var sb=CFG_OK?supabase.createClient(C.URL,C.KEY,SB_OPT):dead(),U=null,SV=[{name:"Affiche musicale",price:2000},{name:"Affiche musicale avec son",price:2000},{name:"Affiche publicitaire",price:1500},{name:"Affiche mariage",price:1500},{name:"Logo",price:1000}];
+var ICON={"Affiche musicale":"🎵","Affiche musicale avec son":"🎙️","Affiche publicitaire":"📣","Affiche mariage":"💍","Logo":"👑"};
+var PAGES=[["accueil","Accueil","🏠"],["services","Services et tarifs","🎨"],["galerie","Galerie","🖼️"],["commander","Commander","🛍️"],["paiement","Paiement","💳"],["commandes","Mon espace client","📦"],["billetterie","Billetterie","🎟️"],["verifier","Vérifier un ticket","🔍"],["assistant","Assistant","🤖"],["graphistes","Graphistes","🧑‍🎨"],["notifs","Notifications","🔔"],["contact","Contact WhatsApp","💬"],["compte","Mon compte","👤"]];
+function wa(t){return"https://wa.me/"+C.WA+"?text="+encodeURIComponent(t)}
+["waTop","waFab","waC"].forEach(function(i){$(i).href=wa("Bonjour IBRA DESIGN, j’ai une question.")});
+$("payNum").textContent=C.PAYNUM;
+$("tab").innerHTML=[["accueil","Accueil","🏠"],["services","Services","🎨"],["commander","Commander","🛍️"],["paiement","Paiement","💳"],["commandes","Espace client","📦"]].map(function(p){return'<button data-p="'+p[0]+'" onclick="go(\''+p[0]+'\')"><span>'+p[2]+'</span>'+p[1]+'</button>'}).join("");
+$("drawer").firstElementChild.innerHTML=PAGES.map(function(p){return'<a onclick="go(\''+p[0]+'\')">'+p[2]+" "+p[1]+'</a>'}).join("");
+function go(id){if(!$(id))id="accueil";document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===id)});
+ document.querySelectorAll("#tab button").forEach(function(b){b.classList.toggle("on",b.dataset.p===id)});$("drawer").classList.remove("on");
+ try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}
+ if(id==="commandes")showList();if(id==="paiement")fillCmd();if(id==="billetterie")myTickets();if(window.onGo)onGo(id);scrollTo(0,0)}
+function need(){if(U)return true;alert("Connectez-vous ou créez un compte pour continuer.");go("compte");return false}
+function err(e){alert("Erreur : "+(e&&e.message||e))}
+
+/* ---- compte ---- */
+function upAuth(){$("auth").innerHTML=U?'<p>Connecté : <b>'+esc(U.email)+'</b></p><button class="btn k" onclick="sb.auth.signOut()">Se déconnecter</button>':
+ '<label>E-mail</label><input id="aMail" type="email" autocomplete="email"><label>Mot de passe (8 caractères min.)</label><input id="aPw" type="password" autocomplete="current-password"><p><button class="btn" onclick="auth(0)">Connexion</button><button class="btn k" onclick="auth(1)">Créer un compte</button></p>'}
+async function auth(up){var e=$("aMail").value.trim(),p=$("aPw").value;if(!e||p.length<8)return alert("E-mail et mot de passe de 8 caractères minimum.");
+ var r=up?await sb.auth.signUp({email:e,password:p}):await sb.auth.signInWithPassword({email:e,password:p});
+ if(r.error)return err(r.error);if(up&&!r.data.session)return alert("Compte créé. Confirmez votre e-mail puis connectez-vous.");go("commander")}
+
+/* ---- services / galerie ---- */
+function svcCard(s){return'<div class="card c" onclick="pick(\''+esc(s.name)+'\')"><div class="i">'+(ICON[s.name]||"🎨")+'</div><b>'+esc(s.name)+'</b><br><span class="pr">'+fmt(s.price)+'</span></div>'}
+function drawSvc(){$("allSvc").innerHTML=SV.map(svcCard).join("");$("homeSvc").innerHTML=SV.map(svcCard).join("")+'<div class="card c" onclick="go(\'billetterie\')"><div class="i">🎟️</div><b>Billetterie</b><br><small>Achetez vos tickets en toute sécurité.</small></div><div class="card c" onclick="go(\'verifier\')"><div class="i">🔍</div><b>Vérifier un ticket</b><br><small>Scannez et vérifiez l’authenticité.</small></div>';
+ $("oSvc").innerHTML=SV.map(function(s){return"<option>"+esc(s.name)+"</option>"}).join("");prix()}
+function prix(){var s=SV.filter(function(x){return x.name===$("oSvc").value})[0];$("oPrix").textContent=s?"Tarif : "+fmt(s.price):""}
+$("oSvc").onchange=prix;function pick(n){$("oSvc").value=n;prix();go("commander")}
+async function load(){var r=await sb.from("services").select("*").order("sort");if(r.data&&r.data.length)SV=r.data;drawSvc();
+ var g=await sb.from("gallery").select("*").order("created_at",{ascending:false});
+ $("gal").innerHTML=(g.data&&g.data.length)?g.data.map(function(x){return'<div><img loading="lazy" src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'"></div>'}).join(""):'<p class="mut">Les créations arrivent bientôt.</p>';
+ var e=await sb.from("events").select("*").eq("active",true);
+ $("evs").innerHTML=(e.data&&e.data.length)?e.data.map(function(x){return'<div class="card"><b>'+esc(x.title)+'</b> <span class="pr">'+fmt(x.price)+'</span><br><button class="btn" onclick="buyT(\''+x.id+'\')">Acheter un ticket</button></div>'}).join(""):'<p class="mut">Aucun événement pour le moment.</p>'}
+
+/* ---- commande ---- */
+function promoField(){var e=$("oPromo"),v=e?e.value.trim():"";return v?{promo_code:v}:{}}
+function safe(n){return n.replace(/[^\w.\-]+/g,"_").slice(-80)}
+async function order(){if(!need())return;var nm=$("oNom").value.trim(),ph=$("oTel").value.trim();if(!nm||!ph)return alert("Nom et téléphone obligatoires.");
+ var fs=[].slice.call($("oFiles").files);for(var i=0;i<fs.length;i++)if(fs[i].size>20971520)return alert(fs[i].name+" dépasse 20 Mo.");
+ var b=$("oBtn");b.disabled=true;b.textContent="Envoi en cours…";
+ try{var folder=U.id+"/"+Date.now(),paths=[];
+  for(var j=0;j<fs.length;j++){var p=folder+"/"+safe(fs[j].name),u=await sb.storage.from("orders").upload(p,fs[j]);if(u.error)throw u.error;paths.push(p)}
+  var r=await sb.from("orders").insert(Object.assign({service:$("oSvc").value,name:nm,phone:ph,texts:$("oTxt").value,idea:$("oIdee").value,files:paths},promoField())).select().single();if(r.error)throw r.error;
+  alert("Commande "+r.data.ref+" enregistrée. Passez maintenant au paiement.");$("oTxt").value=$("oIdee").value="";$("oFiles").value="";await fillCmd(r.data.ref);go("paiement")
+ }catch(e){err(e)}b.disabled=false;b.textContent="Confirmer ma commande"}
+
+/* ---- paiement ---- */
+var OR=[];
+async function fillCmd(sel){if(!U){$("pCmd").innerHTML="<option value=''>Connectez-vous</option>";return}
+ var r=await sb.from("orders").select("*").in("status",["En attente de paiement","Paiement refusé"]).order("created_at",{ascending:false});OR=r.data||[];
+ $("pCmd").innerHTML=OR.length?OR.map(function(x){return"<option value='"+esc(x.ref)+"'>"+esc(x.ref)+" – "+esc(x.service)+" – "+fmt(x.price)+"</option>"}).join(""):"<option value=''>Aucune commande à payer</option>";if(sel)$("pCmd").value=sel}
+$("pImg").onchange=function(){var f=this.files[0],p=$("pPrev");if(f){p.src=URL.createObjectURL(f);p.style.display="block"}else p.style.display="none"};
+function okPay(){if(!need())return false;if(!$("pCmd").value||!$("pNom").value.trim()||!$("pTel").value.trim()){alert("Choisissez une commande et renseignez votre nom et votre numéro.");return false}return true}
+function msgText(){var c=OR.filter(function(x){return x.ref===$("pCmd").value})[0];return"Bonjour IBRA DESIGN,\nJe viens d’effectuer un paiement.\n\nNom : "+$("pNom").value.trim()+"\nNuméro : "+$("pTel").value.trim()+"\nRéférence de commande : "+$("pCmd").value+"\nMoyen de paiement : "+$("pMoy").value+"\nMontant payé : "+fmt(c?c.price:0)+"\n\nMa preuve est enregistrée sur le site et je joins aussi la capture ici."}
+$("waPay").onclick=function(e){if(!okPay()){e.preventDefault();return}this.href=wa(msgText())};
+async function shareProof(){if(!okPay())return;var f=$("pImg").files[0];
+ try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:msgText()});return}}catch(e){if(e&&e.name==="AbortError")return}
+ alert("Partage direct indisponible. Touchez « Prévenir sur WhatsApp », puis joignez la capture avec le trombone 📎.")}
+async function pay(){if(!okPay())return;var f=$("pImg").files[0];if(!f)return alert("Joignez la capture du reçu.");if(f.size>5242880)return alert("Capture trop lourde (5 Mo max).");
+ var b=$("pBtn");b.disabled=true;b.textContent="Enregistrement…";
+ try{var ref=$("pCmd").value,ext=(f.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").slice(0,5),p=U.id+"/"+ref+"-"+Date.now()+"."+ext;
+  var u=await sb.storage.from("proofs").upload(p,f);if(u.error)throw u.error;
+  var r=await sb.rpc("submit_payment",{p_ref:ref,p_method:$("pMoy").value,p_name:$("pNom").value.trim(),p_phone:$("pTel").value.trim(),p_proof:p});if(r.error)throw r.error;
+  alert("Preuve enregistrée. Nous vérifions votre paiement. Vous pouvez aussi nous prévenir sur WhatsApp.");$("pImg").value="";$("pPrev").style.display="none";fillCmd();
+ }catch(e){err(e)}b.disabled=false;b.textContent="Enregistrer ma preuve"}
+
+/* ---- espace client ---- */
+async function showList(){if(!U){$("list").innerHTML='<div class="card">Connectez-vous pour suivre vos commandes.<br><button class="btn" onclick="go(\'compte\')">Se connecter</button></div>';return}
+ var r=await sb.from("orders").select("*").order("created_at",{ascending:false});
+ $("list").innerHTML=(r.data&&r.data.length?r.data.map(function(x){return'<div class="card"><b>'+esc(x.ref)+" · "+esc(x.service)+'</b><br>'+fmt(x.price)+'<br><span class="pr">'+esc(x.status)+'</span></div>'}).join(""):'<p class="mut">Aucune commande pour le moment.</p>')+'<p><button class="btn k" onclick="myTickets();go(\'billetterie\')">Mes tickets</button></p>'}
+
+/* ---- billetterie ---- */
+function qr(c){var q=qrcode(0,"M");q.addData(c);q.make();return q.createSvgTag({cellSize:5,margin:2,scalable:true})}
+var ST={pending:"En attente de validation du paiement",valid:"Valide",used:"Déjà utilisé",refused:"Refusé"};
+async function buyT(id){if(!need())return;var n=$("tNom").value.trim(),t=$("tTel").value.trim();if(!n||!t)return alert("Nom et téléphone requis.");
+ var r=await sb.rpc("buy_ticket",{p_event:id,p_name:n,p_phone:t});if(r.error)return err(r.error);
+ alert("Ticket créé. Payez par Orange Money ou Wave au "+C.PAYNUM+" puis envoyez la preuve sur WhatsApp : le ticket sera validé après vérification.");
+ await myTickets();window.open(wa("Bonjour IBRA DESIGN, je viens d’acheter le ticket "+r.data+" ("+n+", "+t+"). Voici ma preuve de paiement."),"_blank")}
+async function myTickets(){if(!U){$("myT").innerHTML='<p class="mut">Connectez-vous pour voir vos tickets.</p>';return}
+ var r=await sb.from("tickets").select("*").order("created_at",{ascending:false});
+ $("myT").innerHTML=(r.data&&r.data.length)?r.data.map(function(x){return'<div class="tk"><b>'+esc(x.event_title)+'</b><br>'+esc(x.buyer_name)+'<div style="width:150px;margin:8px auto">'+qr(x.code)+'</div><b>'+esc(x.code)+'</b><br><span class="pr">'+esc(ST[x.status]||x.status)+'</span></div>'}).join(""):'<p class="mut">Aucun ticket.</p>'}
+async function verif(c){c=(c||"").trim();if(!c)return;var r=await sb.rpc("verify_ticket",{p_code:c}),o=$("vOut");if(r.error)return err(r.error);var d=r.data;
+ o.innerHTML=d.status==="valid"?'<span class="ok">✓ Ticket authentique : '+esc(d.event)+' – '+esc(d.name)+'</span>':d.status==="used"?'<span class="ko">✗ Ticket déjà utilisé.</span>':d.status==="pending"?'<span class="ko">Paiement pas encore validé.</span>':'<span class="ko">✗ Ticket invalide.</span>'}
+var SC=null;
+async function scan(){try{SC=new Html5Qrcode("rd");await SC.start({facingMode:"environment"},{fps:10,qrbox:240},async function(t){$("vCode").value=t;await SC.stop();SC=null;$("rd").innerHTML="";verif(t)})}catch(e){alert("Caméra indisponible. Autorisez la caméra ou saisissez le code.")}}
+
+/* ---- assistant ---- */
+var KB=[[/prix|tarif|co[uû]t|combien/,"Affiche musicale (avec ou sans son) : 2 000 FCFA. Publicité et mariage : 1 500 FCFA. Logo : 1 000 FCFA."],[/pai|orange|wave|re[cç]u/,"Payez par Orange Money ou Wave, puis envoyez la capture du reçu dans la page Paiement."],[/ticket|billet|qr/,"La billetterie crée un ticket avec QR code unique, validé après vérification du paiement. Scannez-le dans « Vérifier un ticket »."],[/command|logo|affiche|mariage|pub|photo|musique/,"Créez un compte, choisissez un service, ajoutez vos photos, textes et musiques, puis confirmez. Suivez tout dans l’espace client."],[/whatsapp|contact|aide|humain/,"Écrivez-nous sur WhatsApp avec le bouton vert."]];
+function ask(){var q=$("q").value.trim();if(!q)return;var c=$("chat"),u=document.createElement("div");u.className="m u";u.textContent=q;c.appendChild(u);$("q").value="";
+ var a="Je peux vous renseigner sur les services, tarifs, paiement et billetterie. Pour le reste, écrivez-nous sur WhatsApp.",f=0;KB.forEach(function(k){if(!f&&k[0].test(q.toLowerCase())){a=k[1];f=1}});
+ var m=document.createElement("div");m.className="m";m.textContent=a;c.appendChild(m);c.scrollTop=c.scrollHeight}
+
+drawSvc();upAuth();
+sb.auth.getSession().then(function(r){U=r.data&&r.data.session?r.data.session.user:null;upAuth()});
+sb.auth.onAuthStateChange(function(_,s){U=s?s.user:null;upAuth();if($("commandes").classList.contains("on"))showList()});
+load();go(location.hash.slice(1)||"accueil");
+</script>
+<script src="extras.js"></script></body></html>
