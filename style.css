@@ -1,0 +1,14 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#14162b;background:radial-gradient(circle at 0 10%,#dbe8ff,transparent 45%),radial-gradient(circle at 100% 60%,#ffe0ec,transparent 45%),#fff fixed;padding-bottom:90px}
+.verre,nav{background:#ffffff99;backdrop-filter:blur(18px) saturate(1.6);border:1px solid #fff;box-shadow:0 8px 30px #3540801f;border-radius:24px}
+header{position:sticky;top:8px;margin:8px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+main{max-width:520px;margin:auto;padding:12px}section,form{margin-bottom:16px}form,#profil,.carte{padding:16px}
+button{font:inherit;font-weight:600;border:0;border-radius:99px;padding:10px 16px;background:#2447e8;color:#fff}
+button:disabled{opacity:.5}
+.carte{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+label{display:block;margin-bottom:10px}input,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #cfd4ea;border-radius:14px;background:#fff}
+nav{position:fixed;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-around;padding:14px}nav a{color:#c4122f;font-weight:700;text-decoration:none}
+#intro{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{font-size:64px;font-weight:900;line-height:.95;letter-spacing:-3px;background:linear-gradient(100deg,#2447e8,#c4122f,#2447e8);background-size:200%;-webkit-background-clip:text;color:transparent;animation:peindre 2s ease both}
+@keyframes peindre{from{clip-path:inset(0 100% 0 0);background-position:100%}to{clip-path:inset(0);background-position:0}}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}}

@@ -1,0 +1,21 @@
+INSTALLATION SUR ANDROID (utilisez Chrome, "Version pour ordinateur" si un menu manque)
+
+1. supabase.com : créez un NOUVEAU projet.
+2. SQL Editor : collez tout supabase.sql, remplacez VOTRE_EMAIL@gmail.com, puis Run.
+3. Dans les réglages API du projet, copiez l'URL et la clé publique (anon / publishable)
+   dans config.js. Ne copiez jamais la clé service_role ni la clé "secret".
+4. Mettez le site en ligne : Cloudflare > Workers & Pages > Pages > envoi direct (upload).
+   Envoyez le ZIP (avec config.js rempli). Notez l'adresse https obtenue.
+5. console.cloud.google.com : créez un projet, l'écran de consentement OAuth,
+   puis un identifiant "Client OAuth" de type Application Web.
+   - Origine autorisée : l'adresse de votre site.
+   - URI de redirection : celle affichée dans Supabase > Authentication > Providers > Google.
+6. Dans Supabase > Providers > Google : collez Client ID et Client Secret, activez.
+   Désactivez le fournisseur "Email".
+7. Supabase > Authentication > URL Configuration : Site URL = adresse de votre site.
+8. Publiez l'écran de consentement Google pour que tous les clients puissent se connecter.
+
+ADMINISTRATION (pour l'instant)
+- Connectez-vous avec l'e-mail mis à l'étape 2 : toutes les commandes s'affichent,
+  avec les fichiers et les boutons Acceptée / Refusée / Informations demandées.
+- Prix et services : Supabase > Table Editor > services (décochez "actif" pour désactiver).
