@@ -1,10 +1,14 @@
-<section id="paiement" class="verre" hidden>
+
+<form id="paiement" class="verre" hidden>
   <h2>Finaliser mon paiement</h2>
 
   <p>Service : <strong id="servicePaiement"></strong></p>
-  <p>Montant : <strong id="montantPaiement"></strong> FCFA</p>
 
-  <label>Choisir le mode de paiement
+  <p>Montant :
+    <strong id="montantPaiement"></strong> FCFA
+  </p>
+
+  <label>Mode de paiement
     <select id="modePaiement" required>
       <option value="">Choisir</option>
       <option value="Orange Money">Orange Money</option>
@@ -18,16 +22,16 @@
     <input id="nomPayeur" required>
   </label>
 
-  <label>Numéro utilisé pour payer
+  <label>Téléphone utilisé pour payer
     <input id="telephonePayeur" type="tel" required>
   </label>
 
-  <label>Preuve de paiement (capture d'écran)
-    <input id="preuvePaiement" type="file"
+  <label>Capture de paiement
+    <input id="recu" type="file"
       accept="image/*" required>
   </label>
 
-  <button id="confirmerPaiement">
+  <button id="confirmerPaiement" type="submit">
     Envoyer ma preuve de paiement
   </button>
-</section>
+</form>
