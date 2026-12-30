@@ -1,7 +1,10 @@
 const $ = id => document.getElementById(id);
 $("entrer").onclick = () => $("intro").hidden = true;
 if (sessionStorage.vu) $("intro").hidden = true; sessionStorage.vu = 1;
-const db = supabase.createClient(CONFIG.url, CONFIG.cle);
+const db = supabase.createClient(
+  window.CONFIG.url,
+  window.CONFIG.cle
+);
 let user = null, admin = false, choix = null, aPayer = null;
 const dire = t => { $("msg").textContent = t; scrollTo(0, 0); };
 function el(tag, texte, classe) { const e = document.createElement(tag); e.textContent = texte || ""; if (classe) e.className = classe; return e; }
