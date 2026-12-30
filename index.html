@@ -1,26 +1,33 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IBRA DESIGN</title><link rel="stylesheet" href="style.css"></head><body>
-<div id="intro"><div class="logo">IBRA<br>DESIGN</div><p>Votre idée, notre création.</p><button id="entrer">Découvrir nos services</button></div>
-<header class="verre"><b>IBRA DESIGN</b><button id="compte">Continuer avec Google</button></header>
-<main>
-<p id="msg" role="status"></p>
-<section id="profil" class="verre" hidden><h2>Mon profil</h2><p id="qui"></p><button id="renommer">Modifier mon nom (une seule fois)</button></section>
-<h1>Nos services</h1><div id="services"></div>
-<form id="commande" class="verre" hidden>
-<h2 id="titre"></h2>
-<label>Nom et prénom<input name="nom" required></label>
-<label>Téléphone<input name="telephone" type="tel" required></label>
-<label>Description de la création<textarea name="description" required></textarea></label>
-<label>Informations à afficher<textarea name="infos"></textarea></label>
-<label>Date souhaitée (à confirmer)<input name="date_souhaitee" type="date" required></label>
-<label>Photos ou exemples<input id="photos" type="file" accept="image/*" multiple></label>
-<label id="zoneAudio">Fichier audio<input id="audio" type="file" accept="audio/*"></label>
-<label>Autres instructions<textarea name="instructions"></textarea></label>
-<button id="envoyer">Envoyer ma commande</button>
-</form>
-<section id="liste" hidden><h2>Commandes</h2><div id="commandes"></div></section>
-</main>
-<nav><a href="https://wa.me/22372971139">Urgence WhatsApp</a><a href="https://wa.me/22369465074">Assistant humain</a></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="app.js"></script></body></html>
+<section id="paiement" class="verre" hidden>
+  <h2>Finaliser mon paiement</h2>
+
+  <p>Service : <strong id="servicePaiement"></strong></p>
+  <p>Montant : <strong id="montantPaiement"></strong> FCFA</p>
+
+  <label>Choisir le mode de paiement
+    <select id="modePaiement" required>
+      <option value="">Choisir</option>
+      <option value="Orange Money">Orange Money</option>
+      <option value="Wave">Wave</option>
+    </select>
+  </label>
+
+  <p id="numeroPaiement"></p>
+
+  <label>Nom du payeur
+    <input id="nomPayeur" required>
+  </label>
+
+  <label>Numéro utilisé pour payer
+    <input id="telephonePayeur" type="tel" required>
+  </label>
+
+  <label>Preuve de paiement (capture d'écran)
+    <input id="preuvePaiement" type="file"
+      accept="image/*" required>
+  </label>
+
+  <button id="confirmerPaiement">
+    Envoyer ma preuve de paiement
+  </button>
+</section>
