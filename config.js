@@ -1,4 +1,3 @@
-
 // IBRA DESIGN – configuration
 window.CONFIG = {
   url: "https://eewlrmzhlfryvkriukas.supabase.co",
